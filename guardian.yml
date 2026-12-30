@@ -1,0 +1,39 @@
+name: Bazaar Guardian
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  check-live-site:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check project files
+        uses: actions/checkout@v4
+
+      - name: Verify required project files
+        run: |
+          test -f app.py
+          test -f requirements.txt
+          test -f static/index.html
+          test -f static/admin.html
+          test -f static/app.js
+          test -f static/admin.js
+          test -f static/manifest.webmanifest
+          test -f static/sw.js
+          test -f backup_db.py
+          test -f guardian_check.py
+
+      - name: Check deployed website
+        env:
+          BAZAAR_URL: ${{ secrets.BAZAAR_URL }}
+        run: |
+          if [ -z "$BAZAAR_URL" ]; then
+            echo "BAZAAR_URL secret is not configured yet; repository integrity passed, live check skipped."
+            exit 0
+          fi
+          python guardian_check.py
