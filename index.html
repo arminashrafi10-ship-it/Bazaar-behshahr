@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#12372a" />
+    <title>بازار بهشهر</title>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container nav">
+        <button class="icon-button menu-button" id="menuButton" aria-label="منوی سایت">
+          <span></span><span></span><span></span>
+        </button>
+        <a class="brand" href="#" aria-label="بازار بهشهر">
+          <span class="brand-mark">ب</span>
+          <span>بازار بهشهر</span>
+        </a>
+        <nav class="nav-links" id="navLinks">
+          <a class="active" href="#">خانه</a>
+          <a href="#categories">دسته‌بندی‌ها</a>
+          <a href="#listings">آگهی‌ها</a>
+        </nav>
+        <div class="nav-actions">
+          <button class="icon-button" id="favoriteButton" aria-label="آگهی‌های مورد علاقه">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78a5.5 5.5 0 0 0 1.06-8.84Z"/></svg>
+          </button>
+          <button class="profile-button" id="profileButton">
+            <span class="profile-avatar">م</span>
+            <span>حساب من</span>
+          </button>
+          <button class="post-button" id="postButton">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            <span>ثبت آگهی</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-pattern"></div>
+        <div class="container hero-content">
+          <div class="hero-copy">
+            <p class="eyebrow">شهر خودت، بازار خودت</p>
+            <h1>هر چی می‌خوای<br />در <span>بهشهر</span></h1>
+            <p class="hero-subtitle">خرید و فروش امن و ساده، میان همسایه‌ها</p>
+          </div>
+          <div class="search-panel">
+            <label class="search-field">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+              <input id="searchInput" type="search" placeholder="دنبال چی می‌گردی؟" />
+            </label>
+            <button class="location-field" type="button" id="locationButton">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <span>بهشهر</span>
+            </button>
+            <button class="search-button" id="searchButton">جستجو</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section categories-section" id="categories">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">همه چیز نزدیک‌تر است</p>
+              <h2>دسته‌بندی‌ها</h2>
+            </div>
+            <button class="text-button" id="allCategoriesButton">نمایش همه <span>←</span></button>
+          </div>
+          <div class="category-grid" id="categoryGrid">
+            <button class="category-card" data-category="املاک">
+              <span class="category-icon category-icon--green">
+                <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-7h6v7M8 10h.01M16 10h.01"/></svg>
+              </span>
+              <span class="category-name">املاک</span>
+              <span class="category-count">۳۴۲ آگهی</span>
+            </button>
+            <button class="category-card" data-category="خودرو">
+              <span class="category-icon category-icon--blue">
+                <svg viewBox="0 0 24 24"><path d="M5 17h14l-1-7H6l-1 7ZM8 10l2-4h4l2 4M6 17v2M18 17v2M7.5 14h.01M16.5 14h.01"/></svg>
+              </span>
+              <span class="category-name">خودرو</span>
+              <span class="category-count">۲۱۸ آگهی</span>
+            </button>
+            <button class="category-card" data-category="وسایل برقی">
+              <span class="category-icon category-icon--orange">
+                <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 19v2M16 19v2M8 9h8M8 13h5"/></svg>
+              </span>
+              <span class="category-name">وسایل برقی</span>
+              <span class="category-count">۱۶۷ آگهی</span>
+            </button>
+            <button class="category-card" data-category="موبایل">
+              <span class="category-icon category-icon--purple">
+                <svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+              </span>
+              <span class="category-name">موبایل و تبلت</span>
+              <span class="category-count">۱۲۹ آگهی</span>
+            </button>
+            <button class="category-card" data-category="خانه و آشپزخانه">
+              <span class="category-icon category-icon--pink">
+                <svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V8l6-4 6 4v12M9 13h6M9 16h6"/></svg>
+              </span>
+              <span class="category-name">خانه و آشپزخانه</span>
+              <span class="category-count">۹۸ آگهی</span>
+            </button>
+            <button class="category-card" data-category="مد و پوشاک">
+              <span class="category-icon category-icon--yellow">
+                <svg viewBox="0 0 24 24"><path d="M8 3l4 2 4-2 5 4-3 4-2-1v11H8V10l-2 1-3-4 5-4Z"/></svg>
+              </span>
+              <span class="category-name">مد و پوشاک</span>
+              <span class="category-count">۸۵ آگهی</span>
+            </button>
+            <button class="category-card" data-category="خدمات">
+              <span class="category-icon category-icon--teal">
+                <svg viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM8 12h8M12 8v8"/></svg>
+              </span>
+              <span class="category-name">خدمات</span>
+              <span class="category-count">۷۴ آگهی</span>
+            </button>
+            <button class="category-card" data-category="تفریح و سرگرمی">
+              <span class="category-icon category-icon--red">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2M8 3l1 3M16 3l-1 3"/></svg>
+              </span>
+              <span class="category-name">تفریح و سرگرمی</span>
+              <span class="category-count">۵۶ آگهی</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section listings-section" id="listings">
+        <div class="container">
+          <div class="section-heading listing-heading">
+            <div>
+              <p class="section-kicker">جدیدترین‌ها در بهشهر</p>
+              <h2>آگهی‌های تازه</h2>
+            </div>
+            <div class="sort-control">
+              <button id="sortButton">جدیدترین <svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button>
+            </div>
+          </div>
+          <div class="listings-grid" id="listingsGrid"></div>
+          <button class="load-more" id="loadMoreButton">مشاهده آگهی‌های بیشتر</button>
+        </div>
+      </section>
+
+      <section class="cta-section">
+        <div class="container cta-card">
+          <div class="cta-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg>
+          </div>
+          <div class="cta-copy">
+            <h2>کالای اضافی داری؟</h2>
+            <p>فقط چند دقیقه وقت می‌برد؛ آگهی‌ت را همین حالا ثبت کن.</p>
+          </div>
+          <button class="cta-button" id="ctaPostButton">ثبت رایگان آگهی</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="brand brand--footer" href="#"><span class="brand-mark">ب</span><span>بازار بهشهر</span></a>
+          <p>بازار خرید و فروش امن و نزدیک برای مردم بهشهر</p>
+        </div>
+        <div class="footer-links">
+          <h3>بازار بهشهر</h3>
+          <a href="#">درباره ما</a>
+          <a href="#">راهنمای خرید امن</a>
+          <a href="#">تماس با ما</a>
+        </div>
+        <div class="footer-links">
+          <h3>راهنما</h3>
+          <a href="#">قوانین و مقررات</a>
+          <a href="#">حریم خصوصی</a>
+          <a href="#">پرسش‌های متداول</a>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>© ۱۴۰۴ بازار بهشهر</span>
+        <span>ساخته‌شده با عشق برای بهشهر</span>
+      </div>
+    </footer>
+
+    <div class="modal-backdrop" id="modalBackdrop" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal-close" id="modalClose" aria-label="بستن">×</button>
+        <h2 id="modalTitle">ثبت آگهی جدید</h2>
+        <form id="adForm">
+          <label>عنوان آگهی<input name="title" required placeholder="مثلاً: پژو ۲۰۰۸ مدل ۱۳۹۹" /></label>
+          <div class="form-row">
+            <label>دسته‌بندی
+              <select name="category" required>
+                <option value="">انتخاب کنید</option>
+                <option>املاک</option><option>خودرو</option><option>وسایل برقی</option>
+                <option>موبایل</option><option>خانه و آشپزخانه</option><option>خدمات</option>
+                <option>تفریح و سرگرمی</option>
+              </select>
+            </label>
+            <label>قیمت (تومان)<input name="price" required inputmode="numeric" placeholder="مثلاً: ۷۵۰٬۰۰۰٬۰۰۰" /></label>
+          </div>
+          <label>توضیحات<textarea name="description" rows="3" required placeholder="وضعیت کالا، شرایط فروش و جزئیات را بنویسید"></textarea></label>
+          <label class="upload-box">
+            <input type="file" accept="image/*" id="photoInput" />
+            <svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>
+            <span>برای انتخاب عکس کلیک کنید</span>
+          </label>
+          <button class="submit-ad" type="submit">ثبت آگهی</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="./script.js"></script>
+  </body>
+</html>
