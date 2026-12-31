@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://arminashrafi10-ship-it.github.io/Bazaar-behshahr/sitemap.xml
